@@ -12,11 +12,16 @@ const terminalLines = [
 ];
 
 const skills = {
-  Languages: ['Python', 'Go', 'JavaScript', 'Solidity', 'C'],
-  'AI/ML': ['NLP', 'Transformers', 'Speech/TTS'],
+  Languages: ['TypeScript', 'JavaScript', 'Python', 'Go', 'Solidity', 'C', 'React'],
+  'Frontend Stack': ['Next.js', 'React (Vite)', 'Streamlit'],
+  'Backend Stack': ['Node.js', 'Fastify', 'Express'],
+  Database: ['MongoDB', 'Mongoose'],
+  Security: ['JWT', 'OAuth 2.0', 'AES-256-GCM', 'RSA'],
   Blockchain: ['Ethereum', 'Oracle', 'Hyperledger', 'Chainlink'],
-  'Web/Frontend': ['React', 'Next.js', 'Streamlit'],
-  Tools: ['Git', 'Hardhat', 'Truffle', 'Foundry', 'Anvil'],
+  Architecture: ['TurboRepo', 'PNPM Workspaces', 'Serverless Functions'],
+  'Tools & DevOps': ['Git', 'GitHub', 'WSL', 'OpenSSL', 'Vercel', 'Hardhat', 'Truffle', 'Foundry', 'Anvil'],
+  Utilities: ['.env', 'In-memory Map', 'CryptoJS', 'Node-FORGE'],
+  'AI/ML': ['NLP', 'Transformers', 'Speech/TTS'],
 };
 
 const achievements = [
