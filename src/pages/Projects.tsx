@@ -18,16 +18,27 @@ const Projects = () => {
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const allowedRepos = [
+    'secure-student-system',
+    'Secure_System_Monitor',
+    'secure-transactions-mini-app',
+    'spur-ai-chat',
+    'settlx-bot',
+    'invoice-qc-service-priyanshu',
+    'hive',
+  ];
+
   useEffect(() => {
-    fetch('https://api.github.com/users/aryanxsd/repos?sort=updated&per_page=12')
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data)) {
-          setRepos(data.filter((r: GitHubRepo) => !r.name.includes('.github')));
-        }
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    Promise.all(
+      allowedRepos.map((name) =>
+        fetch(`https://api.github.com/repos/aryanxsd/${name}`)
+          .then((res) => (res.ok ? res.json() : null))
+          .catch(() => null)
+      )
+    ).then((results) => {
+      setRepos(results.filter(Boolean) as GitHubRepo[]);
+      setLoading(false);
+    });
   }, []);
 
   return (
