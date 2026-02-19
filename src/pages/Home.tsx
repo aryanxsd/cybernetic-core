@@ -72,11 +72,12 @@ const Home = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="font-display text-4xl md:text-7xl lg:text-8xl font-bold neon-text-strong tracking-wider"
+                className="font-display text-4xl md:text-7xl lg:text-8xl font-bold tracking-wider text-foreground"
+                style={{ textShadow: '0 0 10px hsl(120 100% 55% / 0.3), 0 0 30px hsl(120 100% 55% / 0.1)' }}
               >
                 PRIYANSHU
                 <br />
-                <span className="text-muted-foreground">ARYAN</span>
+                <span className="text-muted-foreground" style={{ textShadow: 'none' }}>ARYAN</span>
               </motion.h1>
 
               <motion.p
