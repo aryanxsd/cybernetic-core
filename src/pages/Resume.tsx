@@ -35,7 +35,7 @@ const experience = [
 ];
 
 const education = [
-  { degree: 'B.Tech in Electronics & Computer Engineering', school: 'Amrita School of Engineering, Bengaluru', year: '2022 – 2026' },
+  { degree: 'B.Tech in Computer Engineering', school: 'Amrita School of Engineering, Bengaluru', year: '2022 – 2026' },
   { degree: 'Class XII (BSEB)', school: 'Akhileshwar High School', year: '2020 – 2021' },
   { degree: 'Class X (CBSE)', school: 'DAV Public School, Bihar', year: '2018 – 2019' },
 ];
@@ -67,7 +67,8 @@ const Resume = () => {
           </a>
           <a
             href="/coverletter.pdf"
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 px-4 py-2 text-xs border border-border hover:border-foreground/30 bg-background hover:bg-muted transition-all tracking-wider text-muted-foreground hover:text-foreground"
           >
             <FileText size={14} />
