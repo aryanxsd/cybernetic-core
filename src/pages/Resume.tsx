@@ -67,8 +67,7 @@ const Resume = () => {
           </a>
           <a
             href="/coverletter.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            download="coverletter.pdf"
             className="flex items-center gap-2 px-4 py-2 text-xs border border-border hover:border-foreground/30 bg-background hover:bg-muted transition-all tracking-wider text-muted-foreground hover:text-foreground"
           >
             <FileText size={14} />
