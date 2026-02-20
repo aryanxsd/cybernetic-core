@@ -4,7 +4,7 @@ import { TypeAnimation } from 'react-type-animation';
 const terminalLines = [
   { label: 'Name', value: 'Priyanshu Aryan' },
   { label: 'Location', value: 'Bengaluru, Karnataka' },
-  { label: 'Education', value: 'B.Tech ECE — Amrita School of Engineering (2022-2026)' },
+  { label: 'Education', value: 'B.Tech Computer Engineering — Amrita School of Engineering (2022-2026)' },
   { label: 'Role', value: 'Full Stack & Blockchain Developer' },
   { label: 'Current', value: 'Full Stack Developer @ Valaxia LLP' },
   { label: 'Previous', value: 'Blockchain Developer @ Dehix (6 months)' },
