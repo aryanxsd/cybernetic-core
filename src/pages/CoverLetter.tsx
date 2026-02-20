@@ -15,13 +15,12 @@ const hackSequence = [
 ];
 
 const coverLetterContent = {
-  greeting: 'Dear Hiring Manager,',
+  greeting: 'Dear Hiring Team,',
   paragraphs: [
-    `I'm Priyanshu Aryan — a Full Stack & Blockchain Developer currently building scalable systems at Valaxia LLP. With hands-on experience in smart contract development, secure architecture design, and full-stack web applications, I bring a unique blend of software engineering and blockchain expertise.`,
-    `My technical foundation spans TypeScript, Go, Solidity, and Python, with deep experience in frameworks like Next.js, Fastify, and Hardhat. I've built NFT marketplaces with cross-chain minting, designed e-voting systems published in IEEE, and developed enterprise-grade applications with JWT/OAuth security and AES-256 encryption.`,
-    `At Dehix, I contributed to blockchain infrastructure — deploying dApps, auditing smart contracts, and integrating Layer-2 solutions for production environments. As a freelancer, I simulated cross-chain protocol vulnerabilities and proposed mitigation strategies that strengthened platform security.`,
-    `I'm driven by building things that are not just functional, but secure, elegant, and built to scale. Whether it's a monorepo architecture with TurboRepo or a serverless backend on Vercel, I ship production-ready code with confidence.`,
-    `I'd love the opportunity to bring this energy and expertise to your team. Let's build something remarkable together.`,
+    `I'm not here to tell you I'm the "best" engineer on paper. I'm applying because I'm the kind of engineer who takes ownership, learns fast, and ships things that actually work — which matters most when you're building real products with real constraints.`,
+    `My background sits at the intersection of software engineering and blockchain systems. I've worked on smart contracts, backend services, and full-stack features, but more importantly, I've spent time understanding why systems fail and how to design them better — from cross-chain security flaws and reorg risks to production-grade payment flows and scalable dApps. I'm comfortable moving between frontend, backend, and protocol-level work, depending on where the problem actually is.`,
+    `As an early-career engineer, I bring a strong systems mindset, curiosity, and a bias toward execution. I'm used to collaborating closely with teammates, reviewing code, iterating quickly, and taking feedback seriously. Whether it's building interfaces, backend logic, or blockchain infrastructure, I care about clarity, security, and long-term maintainability — not just getting something to run.`,
+    `I'm looking for a team where I can contribute meaningfully across the stack, learn from strong engineers, and help build systems that hold up under real usage. If that aligns with what you're building, I'd love to explore how I can add value.`,
   ],
   closing: 'Best regards,',
   name: 'Priyanshu Aryan',
