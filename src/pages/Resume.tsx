@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Download, FileText, Briefcase, GraduationCap, Award } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const experience = [
   {
@@ -65,14 +66,13 @@ const Resume = () => {
             <Download size={14} />
             DOWNLOAD CV
           </a>
-          <a
-            href="/coverletter.pdf"
-            download="coverletter.pdf"
+          <Link
+            to="/coverletter"
             className="flex items-center gap-2 px-4 py-2 text-xs border border-border hover:border-foreground/30 bg-background hover:bg-muted transition-all tracking-wider text-muted-foreground hover:text-foreground"
           >
             <FileText size={14} />
             COVER LETTER
-          </a>
+          </Link>
         </div>
       </motion.div>
 
