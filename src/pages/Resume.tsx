@@ -51,18 +51,18 @@ const Resume = () => {
             RESUME
           </h1>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-col xs:flex-row sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
           <a
             href="/resume.pdf"
             download
-            className="flex items-center gap-2 px-4 py-2 text-xs neon-border neon-border-hover bg-background hover:bg-accent/10 transition-all tracking-wider text-foreground"
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 text-xs neon-border neon-border-hover bg-background hover:bg-accent/10 transition-all tracking-wider text-foreground"
           >
             <Download size={14} />
             DOWNLOAD CV
           </a>
           <Link
             to="/coverletter"
-            className="flex items-center gap-2 px-4 py-2 text-xs border border-border hover:border-foreground/30 bg-background hover:bg-muted transition-all tracking-wider text-muted-foreground hover:text-foreground"
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 text-xs border border-border hover:border-foreground/30 bg-background hover:bg-muted transition-all tracking-wider text-muted-foreground hover:text-foreground"
           >
             <FileText size={14} />
             COVER LETTER
@@ -89,14 +89,14 @@ const Resume = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 + i * 0.1 }}
-              className="glass-panel neon-border neon-border-hover rounded-sm p-5"
+              className="glass-panel neon-border neon-border-hover rounded-sm p-4 sm:p-5"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
                 <div>
                   <h3 className="text-sm font-bold text-foreground">{exp.role}</h3>
                   <span className="text-xs text-muted-foreground">{exp.company}</span>
                 </div>
-                <span className="text-xs text-muted-foreground tracking-wider">{exp.period}</span>
+                <span className="text-[11px] sm:text-xs text-muted-foreground tracking-wider">{exp.period}</span>
               </div>
               <ul className="space-y-1.5">
                 {exp.points.map((point, j) => (
@@ -130,13 +130,13 @@ const Resume = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.6 + i * 0.1 }}
-              className="glass-panel neon-border rounded-sm p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between"
+              className="glass-panel neon-border rounded-sm p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
             >
               <div>
                 <div className="text-sm text-foreground">{edu.degree}</div>
                 <div className="text-xs text-muted-foreground">{edu.school}</div>
               </div>
-              <span className="text-xs text-muted-foreground tracking-wider">{edu.year}</span>
+              <span className="text-[11px] sm:text-xs text-muted-foreground tracking-wider">{edu.year}</span>
             </motion.div>
           ))}
         </div>

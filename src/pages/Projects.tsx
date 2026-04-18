@@ -103,14 +103,14 @@ const Projects = () => {
         <div className="text-xs text-muted-foreground tracking-widest mb-4">
           {'>'} cat ~/projects/featured.md
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {featuredProjects.map((p, i) => (
             <motion.div
               key={p.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 + i * 0.08 }}
-              className="glass-panel neon-border neon-border-hover rounded-sm p-5 flex flex-col justify-between group"
+              className="glass-panel neon-border neon-border-hover rounded-sm p-4 sm:p-5 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-start justify-between mb-2">
@@ -168,14 +168,14 @@ const Projects = () => {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {repos.map((repo, i) => (
               <motion.div
                 key={repo.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + i * 0.05 }}
-                className="glass-panel neon-border neon-border-hover rounded-sm p-5 flex flex-col justify-between group"
+                className="glass-panel neon-border neon-border-hover rounded-sm p-4 sm:p-5 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-start justify-between mb-3">

@@ -148,10 +148,10 @@ const CoverLetter = () => {
             className="glass-panel neon-border rounded-sm overflow-hidden"
           >
             {/* Letter header */}
-            <div className="flex items-center gap-3 px-6 py-4 border-b border-border">
-              <Shield size={16} className="text-foreground" />
-              <span className="font-display text-sm neon-text tracking-wider">
-                CLASSIFIED DOCUMENT — COVER LETTER
+            <div className="flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b border-border">
+              <Shield size={14} className="text-foreground shrink-0" />
+              <span className="font-display text-[11px] sm:text-sm neon-text tracking-wider">
+                <span className="hidden sm:inline">CLASSIFIED DOCUMENT — </span>COVER LETTER
               </span>
             </div>
 
@@ -161,12 +161,12 @@ const CoverLetter = () => {
                 initial={{ opacity: 0, scale: 1.5, rotate: -15 }}
                 animate={{ opacity: 0.12, scale: 1, rotate: -12 }}
                 transition={{ delay: 0.3, duration: 0.4 }}
-                className="absolute top-4 right-6 font-display text-4xl text-foreground tracking-widest pointer-events-none select-none border-4 border-foreground/20 px-4 py-2 rounded-sm"
+                className="absolute top-2 right-2 sm:top-4 sm:right-6 font-display text-lg sm:text-2xl md:text-4xl text-foreground tracking-widest pointer-events-none select-none border-2 sm:border-4 border-foreground/20 px-2 py-1 sm:px-4 sm:py-2 rounded-sm"
               >
                 DECLASSIFIED
               </motion.div>
 
-              <div className="p-6 md:p-8 space-y-5">
+              <div className="p-4 sm:p-6 md:p-8 space-y-5">
                 <motion.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -206,17 +206,17 @@ const CoverLetter = () => {
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-3 border-t border-border flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Terminal size={12} className="text-muted-foreground" />
-                <span className="text-[10px] text-muted-foreground tracking-wider">
-                  DOCUMENT ID: PA-CL-2026-CLASSIFIED
+            <div className="px-4 sm:px-6 py-3 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <Terminal size={12} className="text-muted-foreground shrink-0" />
+                <span className="text-[10px] text-muted-foreground tracking-wider truncate">
+                  DOC ID: PA-CL-2026-CLASSIFIED
                 </span>
               </div>
               <a
                 href="/coverletter.pdf"
                 download="coverletter.pdf"
-                className="text-[10px] text-muted-foreground hover:text-foreground transition-colors tracking-wider neon-border-hover px-3 py-1 border border-border rounded-sm"
+                className="text-[10px] text-muted-foreground hover:text-foreground transition-colors tracking-wider neon-border-hover px-3 py-1 border border-border rounded-sm self-stretch sm:self-auto text-center"
               >
                 ↓ EXPORT RAW
               </a>

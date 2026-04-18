@@ -76,12 +76,12 @@ const Contact = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 + i * 0.08 }}
-              className="flex items-center gap-4 glass-panel neon-border neon-border-hover rounded-sm p-4 group cursor-pointer"
+              className="flex items-center gap-3 sm:gap-4 glass-panel neon-border neon-border-hover rounded-sm p-3 sm:p-4 group cursor-pointer"
             >
-              <link.icon size={18} className="text-muted-foreground group-hover:text-foreground transition-colors" />
-              <div>
-                <div className="text-xs text-muted-foreground tracking-wider">{link.label}</div>
-                <div className="text-sm text-foreground group-hover:neon-text transition-all">{link.value}</div>
+              <link.icon size={18} className="text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />
+              <div className="min-w-0 flex-1">
+                <div className="text-[10px] sm:text-xs text-muted-foreground tracking-wider">{link.label}</div>
+                <div className="text-xs sm:text-sm text-foreground group-hover:neon-text transition-all truncate">{link.value}</div>
               </div>
             </motion.a>
           ))}
@@ -92,7 +92,7 @@ const Contact = () => {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.4 }}
-          className="glass-panel neon-border rounded-sm p-6"
+          className="glass-panel neon-border rounded-sm p-4 sm:p-6"
         >
           <div className="flex items-center gap-2 mb-6 pb-3 border-b border-border">
             <div className="w-3 h-3 rounded-full bg-destructive/80" />
