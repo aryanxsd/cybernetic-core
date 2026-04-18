@@ -72,7 +72,7 @@ const Home = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="font-display text-4xl md:text-7xl lg:text-8xl font-bold tracking-wider text-foreground"
+                className="font-display text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider text-foreground break-words"
                 style={{ textShadow: '0 0 10px hsl(120 100% 55% / 0.3), 0 0 30px hsl(120 100% 55% / 0.1)' }}
               >
                 PRIYANSHU
@@ -113,7 +113,7 @@ const Home = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.6 }}
-                className="flex justify-center gap-6 pt-4"
+                className="flex flex-wrap justify-center gap-3 sm:gap-6 pt-4"
               >
                 <a
                   href="https://github.com/aryanxsd"
