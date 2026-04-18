@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { playGlitch, playConfirm } from '@/lib/sfx';
 
 interface PageTransitionProps {
   children: React.ReactNode;
@@ -26,8 +27,13 @@ const PageTransition = ({ children, locationKey }: PageTransitionProps) => {
     }
     setMessage(messages[Math.floor(Math.random() * messages.length)]);
     setShowOverlay(true);
+    playGlitch();
+    const confirmTimer = setTimeout(() => playConfirm(), 500);
     const timer = setTimeout(() => setShowOverlay(false), 600);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(confirmTimer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locationKey]);
 
