@@ -3,32 +3,28 @@ import { TypeAnimation } from 'react-type-animation';
 
 const terminalLines = [
   { label: 'Name', value: 'Priyanshu Aryan' },
-  { label: 'Location', value: 'Bengaluru, Karnataka' },
-  { label: 'Education', value: 'B.Tech Computer Engineering — Amrita School of Engineering (2022-2026)' },
-  { label: 'Role', value: 'Full Stack & Blockchain Developer' },
-  { label: 'Current', value: 'Full Stack Developer @ Valaxia LLP' },
-  { label: 'Previous', value: 'Blockchain Developer @ Dehix (6 months)' },
-  { label: 'Focus', value: 'Smart Contracts, DApps, Cross-Chain Security' },
+  { label: 'Location', value: 'Bengaluru, India' },
+  { label: 'Education', value: 'B.Tech ECE (CS) — Amrita Vishwa Vidyapeetham (2022-2026)' },
+  { label: 'Role', value: 'Full Stack Developer — Systems Thinker' },
+  { label: 'Current', value: 'Full Stack Developer Intern @ Valaxia LLP' },
+  { label: 'Previous', value: 'Blockchain Developer Intern @ Dehix' },
+  { label: 'Focus', value: 'AI Systems, Distributed Architecture, Smart Contracts' },
 ];
 
 const skills = {
-  Languages: ['TypeScript', 'JavaScript', 'Python', 'Go', 'Solidity', 'C', 'React'],
-  'Frontend Stack': ['Next.js', 'React (Vite)', 'Streamlit'],
-  'Backend Stack': ['Node.js', 'Fastify', 'Express'],
-  Database: ['MongoDB', 'Mongoose'],
-  Security: ['JWT', 'OAuth 2.0', 'AES-256-GCM', 'RSA'],
-  Blockchain: ['Ethereum', 'Oracle', 'Hyperledger', 'Chainlink'],
-  Architecture: ['TurboRepo', 'PNPM Workspaces', 'Serverless Functions'],
-  'Tools & DevOps': ['Git', 'GitHub', 'WSL', 'OpenSSL', 'Vercel', 'Hardhat', 'Truffle', 'Foundry', 'Anvil'],
-  Utilities: ['.env', 'In-memory Map', 'CryptoJS', 'Node-FORGE'],
-  'AI/ML': ['NLP', 'Transformers', 'Speech/TTS'],
+  Languages: ['Python', 'Go', 'JavaScript', 'TypeScript', 'Solidity'],
+  Frontend: ['React', 'Next.js', 'Tailwind CSS'],
+  Backend: ['Node.js', 'Express', 'FastAPI'],
+  Databases: ['PostgreSQL', 'MySQL'],
+  Blockchain: ['Ethereum', 'Hardhat', 'Foundry', 'Chainlink Oracle', 'Web3.js'],
+  DevOps: ['Docker', 'Vercel', 'CI/CD'],
+  Core: ['REST API Design', 'System Design', 'Service Architecture', 'DB Schema Design'],
 };
 
 const achievements = [
-  '🏆 Won E-sangaran Hackathon — 1st Place',
-  '📄 Published 3 IEEE Papers',
-  '📄 IEEE — Blockchain E-Voting System',
-  '📄 IEEE — Art NFT Marketplace',
+  '📄 IEEE — Blockchain-Based Secure E-Voting',
+  '📄 IEEE — Sanskrit Mispronunciation Detection',
+  '🔒 Research Patent — Secure Network Framework Using ML for Intrusion Prevention',
 ];
 
 const About = () => {
@@ -82,7 +78,7 @@ const About = () => {
         <div className="mt-4 pt-3 border-t border-border text-sm">
           <TypeAnimation
             sequence={[
-              '> I build secure, scalable systems at the intersection of software and blockchain. From smart contract auditing to full-stack web apps — I ship things that actually work.',
+              '> I think in systems, not just code. From defining service boundaries to shipping AI-integrated, distributed systems — I build for performance, correctness, and real-world edge cases.',
               3000,
             ]}
             speed={70}
@@ -136,7 +132,7 @@ const About = () => {
         transition={{ delay: 0.8 }}
       >
         <div className="text-xs text-muted-foreground tracking-widest mb-4">
-          {'>'} cat ~/achievements.log
+          {'>'} cat ~/publications.log
         </div>
         <div className="glass-panel neon-border rounded-sm p-6">
           {achievements.map((item, i) => (

@@ -4,41 +4,35 @@ import { Link } from 'react-router-dom';
 
 const experience = [
   {
-    role: 'Full Stack Developer',
-    company: 'Valaxia LLP',
+    role: 'Full Stack Developer (Intern)',
+    company: 'Valaxia LLP, Bengaluru',
     period: 'Dec 2025 – Present',
     points: [
-      'Built and maintained full-stack web applications with focus on performance and scalability.',
-      'Developed frontend components and integrated backend APIs for seamless UX.',
-      'Collaborated with teams to implement features, fix bugs, and optimize workflows.',
+      'Architected and built an AI-powered athlete discovery platform using React, Next.js, Node.js, and PostgreSQL — ensuring scalable service design and structured data flow.',
+      'Designed RESTful API contracts and database schema for reliable frontend-backend communication and data consistency across user workflows.',
+      'Implemented authentication and API validation using middleware patterns in Node.js, preventing invalid states and ensuring secure access control.',
+      'Optimized backend performance and deployed via Docker + Vercel with CI/CD pipelines, improving latency and production stability.',
     ],
   },
   {
-    role: 'Blockchain Developer',
+    role: 'Blockchain Developer (Intern)',
     company: 'Dehix',
-    period: 'July 2025 – Dec 2025',
+    period: 'Aug 2025 – Dec 2025',
     points: [
-      'Contributing to blockchain infrastructure with emphasis on smart contract security.',
-      'Designing and deploying decentralized applications (dApps).',
-      'Optimizing on-chain transaction flows and integrating Layer-2 solutions.',
-      'Conducting audits and testing for production-deployed contracts.',
-    ],
-  },
-  {
-    role: 'Freelance Software & Blockchain Developer',
-    company: 'Self-employed',
-    period: '2025',
-    points: [
-      'Built NFT marketplace with cross-chain minting, royalties, and IPFS integration.',
-      'Simulated cross-chain protocol vulnerabilities; proposed mitigation strategies.',
+      'Developed Ethereum smart contracts using Solidity, Hardhat, and Foundry — focused on deterministic execution and secure on-chain logic.',
+      'Integrated Chainlink Oracle services for reliable off-chain data ingestion into smart contracts.',
+      'Performed gas optimization and contract testing to reduce transaction costs and improve execution efficiency.',
+      'Worked on protocol-level debugging and system behavior analysis, identifying edge cases in decentralized workflows.',
     ],
   },
 ];
 
 const education = [
-  { degree: 'B.Tech in Computer Engineering', school: 'Amrita School of Engineering, Bengaluru', year: '2022 – 2026' },
-  { degree: 'Class XII (BSEB)', school: 'Akhileshwar High School', year: '2020 – 2021' },
-  { degree: 'Class X (CBSE)', school: 'DAV Public School, Bihar', year: '2018 – 2019' },
+  {
+    degree: 'B.Tech in Electronics and Computer Engineering (CS)',
+    school: 'Amrita Vishwa Vidyapeetham',
+    year: '2022 – 2026',
+  },
 ];
 
 const Resume = () => {
@@ -148,7 +142,7 @@ const Resume = () => {
         </div>
       </motion.div>
 
-      {/* Publications */}
+      {/* Publications & Patents */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -156,11 +150,12 @@ const Resume = () => {
       >
         <div className="flex items-center gap-2 mb-4">
           <Award size={16} className="text-foreground" />
-          <span className="font-display text-sm neon-text tracking-wider">PUBLICATIONS</span>
+          <span className="font-display text-sm neon-text tracking-wider">PUBLICATIONS & PATENTS</span>
         </div>
         <div className="glass-panel neon-border rounded-sm p-5 space-y-2">
-          <div className="text-xs text-foreground">📄 IEEE — Blockchain E-Voting System</div>
-          <div className="text-xs text-foreground">📄 IEEE — Art NFT Marketplace</div>
+          <div className="text-xs text-foreground">📄 IEEE — Blockchain-Based Secure E-Voting</div>
+          <div className="text-xs text-foreground">📄 IEEE — Sanskrit Mispronunciation Detection</div>
+          <div className="text-xs text-foreground">🔒 Research Patent — Secure Network Framework Using ML for Intrusion Prevention</div>
         </div>
       </motion.div>
     </div>
