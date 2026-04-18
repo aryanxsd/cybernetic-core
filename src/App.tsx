@@ -14,6 +14,7 @@ import Navbar from "./components/Navbar";
 import MatrixRain from "./components/MatrixRain";
 import CursorGlow from "./components/CursorGlow";
 import PageTransition from "./components/PageTransition";
+import SoundToggle from "./components/SoundToggle";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const AppContent = () => {
     <>
       <MatrixRain />
       <CursorGlow />
+      <SoundToggle />
       {!isHome && <Navbar />}
       <PageTransition locationKey={location.pathname}>
         <Routes location={location}>
