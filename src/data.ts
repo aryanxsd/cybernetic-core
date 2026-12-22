@@ -107,3 +107,13 @@ export const research = [
   { kind: "IEEE paper", title: "Blockchain-Based Secure E-Voting" },
   { kind: "Patent, published", title: "Secure Network Framework Using Machine Learning for Intrusion Prevention" },
 ];
+
+/** What the hero machine can make: a problem goes in, three steps happen, a real project comes out. */
+export type Run = { problem: string; card: string; steps: [string, string, string]; crate: string; result: string; href: string; link: string };
+export const runs: Run[] = [
+  { problem: "AI agents disagree on a risk case", card: "Who is right?", steps: ["Six agents investigate", "A Skeptic tests each claim", "One report is written"], crate: "ORACLE X", result: "ORACLE X, a risk report that keeps disagreements visible.", href: "#oracle-x", link: "See ORACLE X" },
+  { problem: "Did I pronounce that right?", card: "Did I say it right?", steps: ["Listens to a sentence", "Compares every sound", "Marks what to fix"], crate: "SanskritAI", result: "SanskritAI, a tutor that gives feedback on each sound.", href: "#sanskritai", link: "See SanskritAI" },
+  { problem: "My shop takes orders by voice", card: "2 milk, 1 bread", steps: ["Turns speech into text", "Model picks the items", "Code sets the price"], crate: "Mohalla", result: "Mohalla Agent, voice ordering in 11 languages.", href: "#mohalla-agent", link: "See Mohalla Agent" },
+  { problem: "Our tools don't talk to each other", card: "Connect our tools", steps: ["Wraps a tool in MCP", "AI app finds the tool", "Calls it when needed"], crate: "MCP", result: "MCP connectors, like the ones I build at EagleView.", href: "#labs", link: "Try the MCP demo" },
+];
+export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");

@@ -27,10 +27,11 @@ export const Lights = () => (
   </>
 );
 
+const target = new THREE.Vector3();
 /** Points the camera and backs it off until `width` units fit, whatever the shape of the box. */
 function Rig({ at, look, width, height, sway, cols }: { at: [number, number, number]; look: [number, number, number]; width: number; height: number; sway: number; cols?: number }) {
   const { camera, size } = useThree();
-  const base = useRef(new THREE.Vector3());
+  const base = useRef(new THREE.Vector3()), eye = useRef(new THREE.Vector3()), seen = useRef("");
   useEffect(() => {
     if (cols) {
       camera.position.set(0, look[1] + 1.2, 8); camera.lookAt(0, look[1], 0);
@@ -40,14 +41,20 @@ function Rig({ at, look, width, height, sway, cols }: { at: [number, number, num
     const cam = camera as THREE.PerspectiveCamera, dir = new THREE.Vector3(...at).sub(new THREE.Vector3(...look)).normalize();
     const half = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), dist = Math.max(height / 2 / half, width / 2 / (half * (size.width / size.height)));
     base.current.copy(dir.multiplyScalar(dist)).add(new THREE.Vector3(...look));
-    cam.position.copy(base.current); cam.lookAt(...look);
-  }, [camera, size, at, look, width, height, cols]);
+    // Jump on first draw and on resize. Otherwise glide there.
+    const box = `${size.width}x${size.height}`;
+    if (sway && seen.current === box) return;
+    seen.current = box; eye.current.set(...look);
+    cam.position.copy(base.current); cam.lookAt(eye.current);
+  }, [camera, size, at, look, width, height, cols, sway]);
   useFrame(({ pointer }, dt) => {
     if (!sway) return;
     const k = 1 - Math.exp(-dt * 3);
     camera.position.x += (base.current.x + pointer.x * sway - camera.position.x) * k;
     camera.position.y += (base.current.y + pointer.y * sway * 0.4 - camera.position.y) * k;
-    camera.lookAt(...look);
+    camera.position.z += (base.current.z - camera.position.z) * k;
+    eye.current.lerp(target.set(...look), k);
+    camera.lookAt(eye.current);
   });
   return null;
 }

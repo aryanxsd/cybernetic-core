@@ -4,7 +4,7 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useWide } from "../lib/useWide";
 import { Engineer3D, LEG, type Pose } from "./Engineer3D";
-import { knobAt, Machine3D } from "./Machine3D";
+import { knobAt, Machine3D, type Making } from "./Machine3D";
 import { canvasTexture, palette } from "./materials";
 import { Holo } from "./props";
 import { Stage } from "./Stage";
@@ -28,14 +28,14 @@ function Floor({ power }: { power: React.RefObject<number> }) {
 }
 
 export type Move = { pose: Pose; say: string } | null;
-type Props = { phase: Phase; motion: boolean; move: Move; onPoke: () => void };
+type Props = { making: Making; phase: Phase; motion: boolean; move: Move; onPoke: () => void };
 
-function World({ phase, motion, move, onPoke }: Props) {
+function World({ making, phase, motion, move, onPoke }: Props) {
   const power = useRef(0), pull = useRef(0), hand = useRef<THREE.Vector3 | null>(null), spot = useRef<THREE.SpotLight>(null);
   const { scene, invalidate } = useThree(), v = useMemo(() => new THREE.Vector3(), []), target = useMemo(() => { const o = new THREE.Object3D(); o.position.set(0, 1.1, 0.3); return o; }, []);
   const on = phase === "on", settle = useRef(0);
   // With motion off, frames are drawn on demand. Draw a few so every part sees the new state.
-  useEffect(() => { settle.current = 4; invalidate(); }, [phase, motion, move, invalidate]);
+  useEffect(() => { settle.current = 4; invalidate(); }, [phase, motion, move, making, invalidate]);
   useFrame((_, dt) => {
     const ease = (x: number, to: number, k: number) => (motion ? x + (to - x) * (1 - Math.exp(-dt * k)) : to);
     power.current = ease(power.current, on ? 1 : 0, 2.2);
@@ -52,10 +52,10 @@ function World({ phase, motion, move, onPoke }: Props) {
     <>
       <primitive object={target} />
       <spotLight ref={spot} position={[-1.2, 5.5, 3.4]} target={target} angle={0.36} penumbra={0.9} color="#fff3e2" />
-      <group position={MACHINE}><Machine3D power={power} pull={pull} on={on} still={!motion} /></group>
+      <group position={MACHINE}><Machine3D making={making} power={power} pull={pull} on={on} still={!motion} /></group>
       <Engineer3D pose={move && motion ? move.pose : pose[phase]} position={[SELF.x, 0, SELF.z]} rotation-y={move ? 0 : on ? 0.12 : SELF.turn} handB={hand} still={!motion} />
       <mesh position={[SELF.x, 1.4, SELF.z]} visible={false} onClick={onPoke} onPointerOver={() => { document.body.style.cursor = "pointer"; }} onPointerOut={() => { document.body.style.cursor = ""; }}><capsuleGeometry args={[0.45, 1.9, 4, 12]} /></mesh>
-      {move && <Html position={[SELF.x + 0.12, move.pose === "jump" ? 3.45 : 2.98, SELF.z]} zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}><div className="bubble" aria-hidden="true">{move.say}</div></Html>}
+      {move && <Html position={[SELF.x + 0.12, move.pose === "jump" ? 3.3 : 2.98, SELF.z]} zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}><div className="bubble" aria-hidden="true">{move.say}</div></Html>}
       <group position={[0, 1.62, 1.0]}>
         <Holo kind={1} show={on && !move ? 1 : 0} position={[0.6, 0.62, -0.1]} rotation-y={-0.35} w={0.5} /><Holo kind={2} show={on && !move ? 1 : 0} position={[0.6, 0.14, -0.05]} rotation-y={-0.35} w={0.5} />
       </group>
@@ -65,9 +65,11 @@ function World({ phase, motion, move, onPoke }: Props) {
   );
 }
 
-const wideLook: [number, number, number] = [0.42, 1.78, 0], tallLook: [number, number, number] = [1.35, 1.7, 0], at: [number, number, number] = [0.42, 2.9, 9], atTall: [number, number, number] = [1.35, 2.9, 9];
+const wideLook: [number, number, number] = [0.42, 1.84, 0], tallLook: [number, number, number] = [1.35, 1.88, 0], at: [number, number, number] = [0.42, 2.9, 9], atTall: [number, number, number] = [1.35, 2.9, 9];
+// On narrow screens the belt is out of view, so the camera slides over when a crate comes out.
+const beltLook: [number, number, number] = [3.0, 1.88, 0], beltAt: [number, number, number] = [3.0, 2.9, 9];
 
 export default function HeroScene(props: Props) {
-  const wide = useWide(), { motion } = props;
-  return <Stage className="hero3d" label="A 3D workshop: Priyanshu beside a machine with a glass window, robots and a conveyor belt" at={wide ? at : atTall} look={wide ? wideLook : tallLook} width={wide ? 9.9 : 4.9} height={4.1} motion={motion} sway={0.5} fov={26} shadow={false}><World {...props} /></Stage>;
+  const wide = useWide(), { motion, making, move } = props, belt = !wide && making?.step === 4 && !move;
+  return <Stage className="hero3d" label="A 3D workshop: Priyanshu beside a machine with a glass window, robots and a conveyor belt" at={wide ? at : belt ? beltAt : atTall} look={wide ? wideLook : belt ? beltLook : tallLook} width={wide ? 9.9 : 4.9} height={4.4} motion={motion} sway={0.5} fov={26} shadow={false}><World {...props} /></Stage>;
 }

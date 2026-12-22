@@ -1,18 +1,29 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import App from "../App";
+import { runs } from "../data";
 import { mailto } from "../sections/Contact";
 import { HelloScene } from "../three/scenes";
 
 afterEach(() => vi.useRealTimers());
 
-it("starts and stops the machine", () => {
+it("turns a problem into the project that solved it", () => {
   vi.useFakeTimers();
   const { container } = render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "Start the machine" }));
+  const desk = within(container.querySelector<HTMLElement>(".desk")!);
+  fireEvent.click(desk.getByRole("button", { name: "My shop takes orders by voice" }));
   act(() => { vi.advanceTimersByTime(1500); });
   expect(container.querySelector("#top")).toHaveClass("is-on");
+  expect(desk.getByText("Working on it…")).toBeInTheDocument();
+  act(() => { vi.advanceTimersByTime(6500); });
+  expect(desk.getByRole("link", { name: "See Mohalla Agent" })).toHaveAttribute("href", "#mohalla-agent");
   fireEvent.click(screen.getByRole("button", { name: "Stop the machine" }));
   expect(container.querySelector("#top")).not.toHaveClass("is-on");
+  expect(desk.queryByRole("link")).toBeNull();
+});
+
+it("has a section on the page for every machine result", () => {
+  const { container } = render(<App />);
+  runs.forEach((r) => expect(container.querySelector(r.href)).not.toBeNull());
 });
 
 it("moves between demos with the arrow keys", () => {
