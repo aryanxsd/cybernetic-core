@@ -1,0 +1,28 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The old site had separate pages. Keep those links working.
+[[redirects]]
+  from = "/about"
+  to = "/#story"
+  status = 301
+[[redirects]]
+  from = "/projects"
+  to = "/#projects"
+  status = 301
+[[redirects]]
+  from = "/resume"
+  to = "/#work"
+  status = 301
+[[redirects]]
+  from = "/coverletter"
+  to = "/#contact"
+  status = 301
+[[redirects]]
+  from = "/contact"
+  to = "/#contact"
+  status = 301

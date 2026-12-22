@@ -1,100 +1,29 @@
-// Lightweight Web Audio synth for hacker-style beeps & glitches.
-// No assets, no network, no dependencies.
-
+// Tiny Web Audio synth. Sound is off until the visitor turns it on.
 let ctx: AudioContext | null = null;
-let masterGain: GainNode | null = null;
-let unlocked = false;
-let muted = false;
+let on = false;
 
-const getCtx = (): AudioContext | null => {
-  if (typeof window === 'undefined') return null;
-  if (!ctx) {
-    const AC = window.AudioContext || (window as any).webkitAudioContext;
-    if (!AC) return null;
-    ctx = new AC();
-    masterGain = ctx.createGain();
-    masterGain.gain.value = 0.08; // keep it subtle
-    masterGain.connect(ctx.destination);
-  }
-  return ctx;
+export const setSound = (value: boolean) => {
+  on = value;
+  if (!on) return;
+  ctx ??= new AudioContext();
+  void ctx.resume();
+  tone(520, 0.12);
 };
 
-// Browsers require a user gesture before audio can play.
-export const unlockAudio = () => {
-  if (unlocked) return;
-  const c = getCtx();
-  if (!c) return;
-  if (c.state === 'suspended') c.resume().catch(() => {});
-  unlocked = true;
-};
-
-export const setMuted = (value: boolean) => {
-  muted = value;
-};
-
-export const isMuted = () => muted;
-
-const playOsc = (
-  freq: number,
-  duration: number,
-  type: OscillatorType = 'square',
-  gain = 0.6,
-  startOffset = 0,
-) => {
-  const c = getCtx();
-  if (!c || !masterGain || muted) return;
-  const t0 = c.currentTime + startOffset;
-  const osc = c.createOscillator();
-  const g = c.createGain();
+function tone(freq: number, length: number, type: OscillatorType = "sine", at = 0, volume = 0.08) {
+  if (!on || !ctx) return;
+  const t = ctx.currentTime + at, osc = ctx.createOscillator(), gain = ctx.createGain();
   osc.type = type;
-  osc.frequency.setValueAtTime(freq, t0);
-  g.gain.setValueAtTime(0, t0);
-  g.gain.linearRampToValueAtTime(gain, t0 + 0.005);
-  g.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
-  osc.connect(g);
-  g.connect(masterGain);
-  osc.start(t0);
-  osc.stop(t0 + duration + 0.02);
+  osc.frequency.setValueAtTime(freq, t);
+  gain.gain.setValueAtTime(volume, t);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + length);
+}
+
+export const clunk = () => {
+  tone(90, 0.2, "square", 0, 0.12);
+  [180, 240, 320, 430, 580].forEach((f, i) => tone(f, 0.22, "triangle", 0.15 + i * 0.1));
 };
-
-// Short high beep — used on hover/click feedback
-export const playBeep = () => {
-  playOsc(880, 0.08, 'square', 0.4);
-};
-
-// Glitch burst — used on page transition (overlay flash)
-export const playGlitch = () => {
-  const c = getCtx();
-  if (!c || !masterGain || muted) return;
-
-  // Layer 1: descending square chirp
-  playOsc(1200, 0.06, 'square', 0.35, 0);
-  playOsc(700, 0.05, 'square', 0.3, 0.05);
-  playOsc(420, 0.07, 'sawtooth', 0.25, 0.1);
-
-  // Layer 2: short noise burst for "static"
-  const bufferSize = Math.floor(c.sampleRate * 0.12);
-  const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
-  }
-  const noise = c.createBufferSource();
-  noise.buffer = buffer;
-  const noiseGain = c.createGain();
-  noiseGain.gain.value = 0.15;
-  const filter = c.createBiquadFilter();
-  filter.type = 'highpass';
-  filter.frequency.value = 1500;
-  noise.connect(filter);
-  filter.connect(noiseGain);
-  noiseGain.connect(masterGain);
-  noise.start();
-  noise.stop(c.currentTime + 0.12);
-};
-
-// Soft confirmation tone — used when transition completes
-export const playConfirm = () => {
-  playOsc(660, 0.08, 'sine', 0.3, 0);
-  playOsc(990, 0.1, 'sine', 0.25, 0.06);
-};
+export const knock = () => tone(210, 0.09, "square", 0, 0.1);

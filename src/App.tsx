@@ -1,58 +1,39 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Projects from "./pages/Projects";
-import Resume from "./pages/Resume";
-import CoverLetter from "./pages/CoverLetter";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
-import Navbar from "./components/Navbar";
-import MatrixRain from "./components/MatrixRain";
-import CursorGlow from "./components/CursorGlow";
-import PageTransition from "./components/PageTransition";
-import SoundToggle from "./components/SoundToggle";
+import { useEffect, useState } from "react";
+import { links } from "./data";
+import { setSound } from "./lib/sfx";
+import { Hero } from "./sections/Hero";
+import { Labs } from "./sections/Labs";
+import { Work } from "./sections/Work";
+import { Projects } from "./sections/Projects";
+import { Skills } from "./sections/Skills";
+import { Story } from "./sections/Story";
+import { Contact } from "./sections/Contact";
 
-const queryClient = new QueryClient();
+const nav = [["labs", "How it works"], ["work", "Work"], ["projects", "Projects"], ["skills", "Skills"], ["story", "Story"], ["contact", "Contact"]];
 
-const AppContent = () => {
-  const location = useLocation();
-  const isHome = location.pathname === '/';
-
+export default function App() {
+  const [motion, setMotion] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [sound, setSoundOn] = useState(false);
+  useEffect(() => { document.documentElement.classList.toggle("still", !motion); }, [motion]);
+  useEffect(() => { setSound(sound); }, [sound]);
   return (
     <>
-      <MatrixRain />
-      <CursorGlow />
-      <SoundToggle />
-      {!isHome && <Navbar />}
-      <PageTransition locationKey={location.pathname}>
-        <Routes location={location}>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="/coverletter" element={<CoverLetter />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </PageTransition>
+      <a className="skip" href="#labs">Skip to content</a>
+      <header className="top">
+        <a className="brand" href="#top">Priyanshu</a>
+        <nav aria-label="Sections">{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+        <div className="switches">
+          <button type="button" aria-pressed={sound} onClick={() => setSoundOn(!sound)}>Sound {sound ? "on" : "off"}</button>
+          <button type="button" aria-pressed={motion} onClick={() => setMotion(!motion)}>Motion {motion ? "on" : "off"}</button>
+        </div>
+      </header>
+      <main>
+        <Hero motion={motion} /><Labs motion={motion} /><Work /><Projects /><Skills /><Story motion={motion} /><Contact />
+      </main>
+      <footer>
+        <span>Priyanshu Aryan, Bengaluru</span>
+        <a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a><a href={links.resume}>Résumé</a>
+      </footer>
     </>
   );
-};
-
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <AppContent />
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+}

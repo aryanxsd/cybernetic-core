@@ -1,73 +1,31 @@
-# Welcome to your Lovable project
+# Priyanshu Aryan, portfolio
 
-## Project info
+An animated workshop. Pull the lever, start the machine, and try working demos of MCP, an agent council, RAG, tool calling and evals.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run it
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev      # http://localhost:8080
+npm test
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+## Change it
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| To change | Edit |
+|---|---|
+| Jobs, projects, skills, links | `src/data.ts` |
+| The character's skin, hair and clothes | `LOOK` in `src/art/Engineer.tsx` |
+| Colours | the first lines of `src/index.css` |
+| Résumé | replace `public/resume.pdf` |
 
-**Use GitHub Codespaces**
+When you finish learning something, move it from `learning` to `skills` in `src/data.ts`.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## How it is built
 
-## What technologies are used for this project?
+React, TypeScript and Vite. The characters are SVG, moved with CSS, so there are no image or animation libraries.
+Animations pause off screen, and stay off for people who ask their device for reduced motion.
+The demos in `src/labs` use the tested functions in `src/lib`. No demo calls a model or a server.
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+`netlify.toml` holds the build settings and redirects from the old page addresses.
