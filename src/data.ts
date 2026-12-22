@@ -3,7 +3,7 @@
 export const links = {
   email: "aryan602591@gmail.com",
   github: "https://github.com/aryanxsd",
-  linkedin: "https://www.linkedin.com/in/priyanshu-aaryan-563b73254/",
+  linkedin: "https://www.linkedin.com/in/priyanshuaaryan/",
   whatsapp: "https://wa.me/919934705658",
   valaxia: "https://valaxia.co.in",
   resume: "/resume.pdf",
