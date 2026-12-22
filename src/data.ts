@@ -53,7 +53,9 @@ export const featured: Project[] = [
     name: "ORACLE X", what: "Risk investigation run by a council of AI agents",
     body: "Agents often reach conflicting conclusions. ORACLE X puts six of them in a council on Snowflake Cortex, where a Skeptic challenges every finding before the report is written. Disagreements are shown, not averaged away. All data in the demo is synthetic.",
     tools: ["Snowflake Cortex Agents", "Next.js", "TypeScript", "Parameterised SQL"],
-    code: repo("oracle-x"), live: "https://oracle-x-two.vercel.app",
+    code: repo("oracle-x"),
+    // Hidden while its data service is down. Uncomment to bring the button back.
+    // live: "https://oracle-x-two.vercel.app",
   },
   {
     name: "SanskritAI", what: "A pronunciation tutor that listens",

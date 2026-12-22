@@ -94,7 +94,7 @@ it("opens the quick menu with Ctrl+K and searches", () => {
   render(<App />);
   fireEvent.keyDown(window, { key: "k", ctrlKey: true });
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "oracle" } });
-  expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["Open ORACLE X", "ORACLE X code"]);
+  expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["ORACLE X code"]);
 });
 
 it.each([
