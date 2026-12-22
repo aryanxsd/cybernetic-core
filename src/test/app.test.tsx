@@ -55,3 +55,32 @@ it("shows the patent as published and never says learning", () => {
   expect(screen.getByText("Patent, published")).toBeInTheDocument();
   expect(container).not.toHaveTextContent(/currently|under consideration/i);
 });
+
+it("only links to sections that exist", () => {
+  const { container } = render(<App />);
+  const missing = [...container.querySelectorAll('a[href^="#"]')].filter((a) => !container.querySelector(a.getAttribute("href")!));
+  expect(missing).toEqual([]);
+});
+
+it("reacts when asked and says it out loud for screen readers", () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Dance" }));
+  expect(screen.getByText("My all-tests-passed dance")).toBeInTheDocument();
+});
+
+it("matches a pasted job post", () => {
+  render(<App />);
+  fireEvent.change(screen.getByLabelText("Job post"), { target: { value: "Python, LangGraph and Azure" } });
+  const fit = document.getElementById("fit")!;
+  expect(fit).toHaveTextContent("1 of 3 skills");
+  expect(within(fit).getByText("Azure").closest(".fit-gap")).not.toBeNull();
+});
+
+it("opens the quick menu with Ctrl+K and searches", () => {
+  HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  HTMLDialogElement.prototype.close = function () { this.open = false; };
+  render(<App />);
+  fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: "oracle" } });
+  expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["Open ORACLE X", "ORACLE X code"]);
+});

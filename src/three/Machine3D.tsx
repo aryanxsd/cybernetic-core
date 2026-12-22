@@ -99,7 +99,7 @@ export function Machine3D({ power, pull, on, still }: Props) {
         <RoundedBox args={[3.6, 0.15, 0.86]} radius={0.07} position={[4.65, 0.5, 0]} material={mat.rubber} castShadow receiveShadow />
         <mesh material={m.strip} position={[4.65, 0.5, 0.432]}><boxGeometry args={[3.4, 0.02, 0.01]} /></mesh>
         <group ref={belt}>{Array.from({ length: 20 }, (_, i) => <mesh key={i} material={mat.graphite} position-y={0.578}><boxGeometry args={[0.03, 0.01, 0.78]} /></mesh>)}</group>
-        <group ref={line} position-y={0.86}>{crates.map((c, i) => <group key={c}><Crate label={c} size={0.56} dark={i % 2 === 1} /></group>)}</group>
+        <group ref={line} position-y={0.86}>{crates.map((c, i) => <group key={c} onClick={() => { window.location.hash = c === "MCP" ? "labs" : "projects"; }} onPointerOver={() => { document.body.style.cursor = "pointer"; }} onPointerOut={() => { document.body.style.cursor = ""; }}><Crate label={c} size={0.56} dark={i % 2 === 1} /></group>)}</group>
         {[3.4, 4.7, 6].map((x) => <mesh key={x} material={mat.steel} position={[x, 0.22, 0]} castShadow><cylinderGeometry args={[0.05, 0.07, 0.44, 20]} /></mesh>)}
       </group>
       <Bot3D kind="scout" position={[1.62, 2.32, 0.1]} scale={0.72} rotation-y={-0.4} still={still} /><Bot3D kind="skeptic" position={[4.55, 0.75, -0.75]} scale={0.95} rotation-y={-0.25} still={still} />

@@ -1,3 +1,4 @@
+import { matchJob } from "../lib/match";
 import { claims, survives } from "../lib/council";
 import { measure, rocAuc, samples } from "../lib/evals";
 import { answer, retrieve } from "../lib/rag";
@@ -35,4 +36,13 @@ describe("evals", () => {
 it("the Skeptic drops single-signal claims", () => {
   expect(claims.filter((c) => survives(c, true))).toHaveLength(2);
   expect(claims.filter((c) => survives(c, false))).toHaveLength(4);
+});
+
+it("does not mistake JavaScript for Java, or going for Go", () => {
+  expect(matchJob("JavaScript developer, always going places. Go above and beyond.").map((f) => f.name)).toEqual(["JavaScript"]);
+});
+
+it("never claims a skill that is missing from the site", () => {
+  const levels = Object.fromEntries(matchJob("Go, Rust, Terraform").map((f) => [f.name, f.level]));
+  expect(levels).toEqual({ Go: "have", Terraform: "bench", Rust: "gap" });
 });

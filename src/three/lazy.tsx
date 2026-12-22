@@ -14,6 +14,7 @@ export const CouncilScene = later(() => scenes().then((m) => m.CouncilScene));
 export const SpeakScene = later(() => scenes().then((m) => m.SpeakScene));
 export const BenchScene = later(() => scenes().then((m) => m.BenchScene));
 export const CricketScene = later(() => scenes().then((m) => m.CricketScene));
+export const FitScene = later(() => scenes().then((m) => m.FitScene));
 export const HelloScene = later(() => scenes().then((m) => m.HelloScene));
 export const RagScene = later(() => scenes().then((m) => m.RagScene));
 export const EvalScene = later(() => scenes().then((m) => m.EvalScene));

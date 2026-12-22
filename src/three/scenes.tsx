@@ -153,3 +153,12 @@ function Rails({ marks, cut, still }: { marks: Mark[]; cut: number; still: boole
 }
 const evalLook: [number, number, number] = [0, 2.3, 0];
 export const EvalScene = ({ marks, cut, motion }: M & { marks: Mark[]; cut: number }) => <Stage className="evals3d" cols={10.4} look={evalLook} motion={motion} shadow={false} label="Recordings placed by score on two rails, with the pass mark between them"><Rails marks={marks} cut={cut} still={!motion} /></Stage>;
+
+const fitLook: [number, number, number] = [0, 1.62, 0];
+export type Fit = "wait" | "talk" | "yes";
+export const FitScene = ({ state, motion }: M & { state: Fit }) => (
+  <Stage look={fitLook} width={3.6} height={3.9} motion={motion} label="Priyanshu reacting to the job post">
+    <Engineer3D pose={state === "yes" ? "jump" : state === "talk" ? "talk" : "idle"} still={!motion} />
+    <Bot3D kind="clerk" position={[-1.05, 0.05, 0.1]} rotation-y={0.4} scale={0.95} excited={state !== "wait"} still={!motion} /><Bot3D kind="analyst" position={[1.1, 0.05, 0.1]} rotation-y={-0.4} scale={0.95} excited={state === "yes"} still={!motion} />
+  </Stage>
+);

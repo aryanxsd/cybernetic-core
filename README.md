@@ -17,6 +17,7 @@ npm run build
 |---|---|
 | Jobs, projects, skills, links | `src/data.ts` |
 | The character's skin, hair and clothes | `LOOK` in `src/three/Engineer3D.tsx` |
+| Skills the job matcher looks for | `src/lib/match.ts` |
 | Colours | the first lines of `src/index.css`, and `palette` in `src/three/materials.ts` |
 | Résumé | replace `public/resume.pdf` |
 
@@ -24,8 +25,10 @@ Once you have built something with an item in `bench`, move it to `skills` in `s
 
 ## How it is built
 
+Click the character, press Ctrl+K for the quick menu, or paste a job post under "Job fit".
+
 React, TypeScript, Vite and three.js through React Three Fiber. Every character, robot and prop is built in code in `src/three`, so there are no model files to download.
 The 3D code loads after the page text. Scenes exist only near the screen, pause off screen, drop resolution on slow graphics chips, and hold still for people who ask their device for reduced motion. Without WebGL the text and demos still work.
-The demos in `src/labs` use the tested functions in `src/lib`. No demo calls a model or a server.
+The demos in `src/labs` use the tested functions in `src/lib`. No demo calls a model or a server, and job posts pasted into the matcher stay in the browser.
 
 `netlify.toml` holds the build settings and redirects from the old page addresses.

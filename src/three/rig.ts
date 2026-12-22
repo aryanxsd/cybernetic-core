@@ -23,7 +23,7 @@ export function aim(o: THREE.Object3D, a: THREE.Vector3, b: THREE.Vector3) {
 
 /** A soft tapered lock of hair along a curve. */
 export function lock(points: THREE.Vector3[], radius: number) {
-  const curve = new THREE.CatmullRomCurve3(points), rings = 14, sides = 10;
+  const curve = new THREE.CatmullRomCurve3(points), rings = 14, sides = 12;
   const g = new THREE.TubeGeometry(curve, rings, 1, sides);
   const p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3(), c = new THREE.Vector3();
   for (let i = 0; i <= rings; i++) {
