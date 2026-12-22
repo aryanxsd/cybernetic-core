@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Bot, type BotKind } from "../art/Bot";
 import { claims, survives } from "../lib/council";
+import type { BotKind } from "../three/Bot3D";
+import { BotRow } from "../three/lazy";
 import { useSteps } from "./useSteps";
 
 const crew: { name: string; bot: BotKind; say: string }[] = [
@@ -19,10 +20,13 @@ export function AgentsLab({ motion }: { motion: boolean }) {
   const off = !skeptic && step === 3;
   return (
     <>
-      <div className="stage plum">
-        <ol className="crew">
-          {crew.map((c, i) => <li key={c.name} className={`${i === step ? "active" : ""} ${i === 3 && !skeptic ? "away" : ""}`}><Bot kind={c.bot} /><strong>{c.name}</strong></li>)}
-        </ol>
+      <div className="stage">
+        <div>
+          <BotRow motion={motion} label="The six agents, with the one speaking lit up" bots={crew.map((c, i) => ({ kind: c.bot, on: i === step, hidden: i === 3 && !skeptic }))} />
+          <ol className="crew">
+          {crew.map((c, i) => <li key={c.name} className={`${i === step ? "active" : ""} ${i === 3 && !skeptic ? "away" : ""}`}>{c.name}</li>)}
+          </ol>
+        </div>
         <ul className="claims">
           {claims.map((c) => {
             const drop = judged && !survives(c, skeptic);
@@ -32,7 +36,7 @@ export function AgentsLab({ motion }: { motion: boolean }) {
       </div>
       <div className="explain">
         <h3>Agents that argue before they answer</h3>
-        <p className="say" aria-live="polite">{off ? "The Skeptic is off shift, so weak claims go straight into the report." : crew[step].say}</p>
+        <p className="say" aria-live="polite"><b>{crew[step].name}.</b> {off ? "The Skeptic is off shift, so weak claims go straight into the report." : crew[step].say}</p>
         <label className="check"><input id="skeptic" type="checkbox" checked={skeptic} onChange={(e) => setSkeptic(e.target.checked)} /> Keep the Skeptic on the team</label>
         <p className="tally"><b>{claims.filter((c) => survives(c, skeptic)).length} of {claims.length}</b> claims reach the report</p>
         {controls}

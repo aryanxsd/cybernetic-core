@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import App from "../App";
 import { mailto } from "../sections/Contact";
+import { HelloScene } from "../three/scenes";
 
 afterEach(() => vi.useRealTimers());
 
@@ -9,9 +10,9 @@ it("starts and stops the machine", () => {
   const { container } = render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "Start the machine" }));
   act(() => { vi.advanceTimersByTime(1500); });
-  expect(container.querySelector(".workshop")).toHaveClass("lit");
+  expect(container.querySelector("#top")).toHaveClass("is-on");
   fireEvent.click(screen.getByRole("button", { name: "Stop the machine" }));
-  expect(container.querySelector(".workshop")).not.toHaveClass("lit");
+  expect(container.querySelector("#top")).not.toHaveClass("is-on");
 });
 
 it("moves between demos with the arrow keys", () => {
@@ -40,14 +41,17 @@ it("encodes the message in the email link", () => {
   expect(mailto("A & B", "Hi?\nYes")).toContain("subject=Message%20from%20A%20%26%20B&body=Hi%3F%0AYes");
 });
 
-it("keeps animations running after the hero re-renders", () => {
-  let report: (entries: { isIntersecting: boolean }[]) => void = () => {};
-  const Original = window.IntersectionObserver;
-  window.IntersectionObserver = class { constructor(cb: typeof report) { report = cb; } observe(el: Element) { if (el.id === "top") report([{ isIntersecting: true }]); } disconnect() {} } as unknown as typeof IntersectionObserver;
-  vi.useFakeTimers();
-  const { container } = render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "Start the machine" }));
-  act(() => { vi.advanceTimersByTime(1500); });
-  expect(container.querySelector("#top")).toHaveAttribute("data-live");
+it("keeps the page working when the browser has no WebGL", async () => {
+  const Original = window.IntersectionObserver, log = vi.spyOn(console, "error").mockImplementation(() => {});
+  window.IntersectionObserver = class { constructor(private cb: (e: { isIntersecting: boolean }[]) => void) {} observe() { this.cb([{ isIntersecting: true }]); } disconnect() {} } as unknown as typeof IntersectionObserver;
+  render(<HelloScene motion={false} />);
+  expect(await screen.findByRole("img", { name: /waving/ }, { timeout: 15000 })).toBeInTheDocument();
   window.IntersectionObserver = Original;
+  log.mockRestore();
+}, 20000);
+
+it("shows the patent as published and never says learning", () => {
+  const { container } = render(<App />);
+  expect(screen.getByText("Patent, published")).toBeInTheDocument();
+  expect(container).not.toHaveTextContent(/currently|under consideration/i);
 });

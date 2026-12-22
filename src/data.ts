@@ -88,20 +88,22 @@ export const projects: Project[] = [
 
 export const skills: { name: string; items: string[]; proof: string }[] = [
   { name: "LLMs and agents", items: ["LLM integration", "Multi-agent orchestration", "MCP connectors", "Tool calling", "RAG", "Voice agents", "Prompt design", "Snowflake Cortex Agents"], proof: "Used at EagleView and Hodos360.ai, and in ORACLE X" },
-  { name: "Models and evaluation", items: ["XLS-R", "GOP scoring", "GPT-2 fine-tuning", "Pruning and distillation", "Eval suites", "AI-judge scoring", "ROC-AUC"], proof: "Used in SanskritAI, ORACLE X and the GPT-2 work" },
+  { name: "Models and evaluation", items: ["PyTorch", "XLS-R", "GOP scoring", "GPT-2 fine-tuning", "Pruning and distillation", "Eval suites", "AI-judge scoring", "ROC-AUC"], proof: "Used in SanskritAI, ORACLE X and the GPT-2 work" },
   { name: "Backend and data", items: ["Python", "FastAPI", "Node.js", "Express", "Go", "REST APIs", "Microservices", "Auth middleware", "PostgreSQL", "MySQL", "SQL"], proof: "Used in every internship" },
   { name: "Cloud and delivery", items: ["AWS EC2, S3, IAM", "ECS and EKS", "Docker", "Kubernetes", "CI/CD", "n8n", "Monitoring and logging", "Linux"], proof: "Used at EagleView and Valaxia" },
   { name: "Frontend and testing", items: ["React", "Next.js", "TypeScript", "JavaScript", "Vitest", "Code review", "Git"], proof: "282 passing tests in ORACLE X" },
 ];
 
-// Move an item into `skills` once you can explain it and have built something with it.
-export const learning = [
-  "Vector databases (pgvector)", "Hybrid search and reranking", "LoRA and QLoRA", "Serving models with vLLM",
-  "Quantisation", "LLM tracing and observability", "Prompt-injection defences", "LangGraph",
+// Move an item into `skills` once you have built something with it.
+export const bench: { name: string; items: string[] }[] = [
+  { name: "Agents", items: ["Context engineering", "Agent memory", "LangGraph", "A2A protocol", "Computer-use agents"] },
+  { name: "Retrieval", items: ["Vector databases (pgvector)", "Hybrid search and reranking", "GraphRAG", "Multimodal RAG"] },
+  { name: "Models", items: ["LoRA and QLoRA", "Serving with vLLM", "Quantisation", "Small language models"] },
+  { name: "Running it safely", items: ["LLMOps", "LLM observability (OpenTelemetry)", "Guardrails", "Prompt-injection defences", "Cost and latency tuning", "Terraform"] },
 ];
 
 export const research = [
   { kind: "IEEE paper", title: "Sanskrit Mispronunciation Detection" },
   { kind: "IEEE paper", title: "Blockchain-Based Secure E-Voting" },
-  { kind: "Patent application, under consideration", title: "Secure Network Framework Using Machine Learning for Intrusion Prevention" },
+  { kind: "Patent, published", title: "Secure Network Framework Using Machine Learning for Intrusion Prevention" },
 ];

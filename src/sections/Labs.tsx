@@ -1,5 +1,4 @@
 import { useRef, useState, type ComponentType, type KeyboardEvent } from "react";
-import { useInView } from "../lib/useInView";
 import { AgentsLab } from "../labs/AgentsLab";
 import { EvalLab } from "../labs/EvalLab";
 import { McpLab } from "../labs/McpLab";
@@ -14,7 +13,6 @@ const labs: { id: string; name: string; C: ComponentType<{ motion: boolean }> }[
 export function Labs({ motion }: { motion: boolean }) {
   const [at, setAt] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const ref = useInView<HTMLElement>();
   const onKey = (e: KeyboardEvent) => {
     const next = e.key === "ArrowRight" ? at + 1 : e.key === "ArrowLeft" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? labs.length - 1 : null;
     if (next === null) return;
@@ -25,7 +23,7 @@ export function Labs({ motion }: { motion: boolean }) {
   };
   const { id, C } = labs[at];
   return (
-    <section id="labs" ref={ref} className="band cream">
+    <section id="labs" className="band">
       <h2>How the machine works</h2>
       <p className="intro">Five parts of a modern AI system. Try each one.</p>
       <div className="tabs" role="tablist" aria-label="AI demos" onKeyDown={onKey}>

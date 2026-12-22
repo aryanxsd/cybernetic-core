@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { Bot, type BotKind } from "../art/Bot";
+import type { BotKind } from "../three/Bot3D";
+import { BotRow } from "../three/lazy";
 import { useSteps } from "./useSteps";
 
 const nodes: { name: string; note: string; bot: BotKind }[] = [
@@ -24,10 +25,11 @@ export function McpLab({ motion }: { motion: boolean }) {
   const s = steps[step];
   return (
     <>
-      <div className="stage teal">
+      <div className="stage">
         <div className="wire" style={{ "--n": nodes.length } as CSSProperties}>
-          {nodes.map((n, i) => <div key={n.name} className={`node ${i === s.from || i === s.to ? "active" : ""}`}><Bot kind={n.bot} /><strong>{n.name}</strong><span>{n.note}</span></div>)}
           <div key={step} className="packet" style={{ "--from": s.from, "--to": s.to } as CSSProperties}>{s.tag}</div>
+          <BotRow motion={motion} label={`${nodes[s.from].name} sends a message to ${nodes[s.to].name}`} bots={nodes.map((n, i) => ({ kind: n.bot, on: i === s.from || i === s.to }))} packet={{ from: s.from, to: s.to, id: step }} />
+          {nodes.map((n, i) => <div key={n.name} className={`node ${i === s.from || i === s.to ? "active" : ""}`}><strong>{n.name}</strong><span>{n.note}</span></div>)}
         </div>
       </div>
       <div className="explain">

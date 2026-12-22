@@ -1,6 +1,6 @@
 # Priyanshu Aryan, portfolio
 
-An animated workshop. Pull the lever, start the machine, and try working demos of MCP, an agent council, RAG, tool calling and evals.
+A 3D workshop. Pull the lever, start the machine, and try working demos of MCP, an agent council, RAG, tool calling and evals.
 
 ## Run it
 
@@ -16,16 +16,16 @@ npm run build
 | To change | Edit |
 |---|---|
 | Jobs, projects, skills, links | `src/data.ts` |
-| The character's skin, hair and clothes | `LOOK` in `src/art/Engineer.tsx` |
-| Colours | the first lines of `src/index.css` |
+| The character's skin, hair and clothes | `LOOK` in `src/three/Engineer3D.tsx` |
+| Colours | the first lines of `src/index.css`, and `palette` in `src/three/materials.ts` |
 | Résumé | replace `public/resume.pdf` |
 
-When you finish learning something, move it from `learning` to `skills` in `src/data.ts`.
+Once you have built something with an item in `bench`, move it to `skills` in `src/data.ts`.
 
 ## How it is built
 
-React, TypeScript and Vite. The characters are SVG, moved with CSS, so there are no image or animation libraries.
-Animations pause off screen, and stay off for people who ask their device for reduced motion.
+React, TypeScript, Vite and three.js through React Three Fiber. Every character, robot and prop is built in code in `src/three`, so there are no model files to download.
+The 3D code loads after the page text. Scenes exist only near the screen, pause off screen, drop resolution on slow graphics chips, and hold still for people who ask their device for reduced motion. Without WebGL the text and demos still work.
 The demos in `src/labs` use the tested functions in `src/lib`. No demo calls a model or a server.
 
 `netlify.toml` holds the build settings and redirects from the old page addresses.

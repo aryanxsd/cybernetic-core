@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import { Bot } from "../art/Bot";
 import { answer, chunks, MIN_SCORE, retrieve } from "../lib/rag";
+import { RagScene } from "../three/lazy";
 
 const asks = ["Which projects use voice?", "What does the Skeptic agent do?", "Did he play cricket?", "What is his salary?"];
 const TOP = 3;
 
-export function RagLab() {
+export function RagLab({ motion }: { motion: boolean }) {
   const [q, setQ] = useState(asks[0]);
   const hits = useMemo(() => retrieve(q), [q]);
   const result = answer(hits);
@@ -13,9 +13,9 @@ export function RagLab() {
   const score = new Map(hits.map((h) => [h.id, h.score]));
   return (
     <>
-      <div className="stage mango">
+      <div className="stage">
         <div className="shelf">
-          <Bot kind="scout" className="librarian" />
+          <RagScene motion={motion} picked={chunks.map((c) => picked.some((p) => p.id === c.id))} />
           <ul>
             {chunks.map((c) => {
               const s = score.get(c.id) ?? 0, on = picked.some((p) => p.id === c.id);

@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { Bot, type BotKind } from "../art/Bot";
 import { runToolCall } from "../lib/tools";
+import type { BotKind } from "../three/Bot3D";
+import { BotRow } from "../three/lazy";
 
 const presets: [string, string][] = [
   ["Good call", '{ "item": "milk", "qty": 2 }'], ["Wrong type", '{ "item": "milk", "qty": "two" }'],
   ["Made-up item", '{ "item": "moon rice", "qty": 1 }'], ["Sets its own price", '{ "item": "tea", "qty": 1, "price": 1 }'],
 ];
 
-export function ToolLab() {
+export function ToolLab({ motion }: { motion: boolean }) {
   const [raw, setRaw] = useState(presets[0][1]);
   const r = runToolCall(raw);
   const gates: { name: string; bot: BotKind; state: "ok" | "bad" | "wait"; note: string }[] = [
@@ -17,8 +18,10 @@ export function ToolLab() {
   ];
   return (
     <>
-      <div className="stage verm">
-        <div className="gates">{gates.map((g) => <div key={g.name} className={`node gate ${g.state}`}><Bot kind={g.bot} /><strong>{g.name}</strong><span>{g.note}</span><b className="lamp">{g.state === "ok" ? "Passed" : g.state === "bad" ? "Stopped" : "Waiting"}</b></div>)}</div>
+      <div className="stage">
+        <div className="gates">
+          <BotRow motion={motion} label="Model, checker and code in a row" bots={gates.map((g) => ({ kind: g.bot, on: g.state !== "wait" }))} />
+          {gates.map((g) => <div key={g.name} className={`node gate ${g.state}`}><strong>{g.name}</strong><span>{g.note}</span><b className="lamp">{g.state === "ok" ? "Passed" : g.state === "bad" ? "Stopped" : "Waiting"}</b></div>)}</div>
         <div className="receipt" aria-live="polite">{r.ok ? <><span>{r.qty} × {r.item}</span><b>₹{r.total}</b></> : <><span>Sent back to the model to fix:</span>{r.errors.map((e) => <b key={e} className="err">{e}</b>)}</>}</div>
       </div>
       <div className="explain">

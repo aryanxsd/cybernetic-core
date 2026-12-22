@@ -11,10 +11,13 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource-variable/baloo-2": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@fontsource/mukta": "^5.3.1",
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.18.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
@@ -23,6 +26,7 @@
     "@testing-library/react": "^16.3.3",
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.169.0",
     "@vitejs/plugin-react-swc": "^3.11.0",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^5.2.0",

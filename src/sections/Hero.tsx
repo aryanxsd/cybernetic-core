@@ -1,16 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Pose } from "../art/Engineer";
-import { Workshop } from "../art/Workshop";
+import type { Phase } from "../three/HeroScene";
 import { links } from "../data";
 import { clunk } from "../lib/sfx";
-import { useInView } from "../lib/useInView";
+import { HeroScene } from "../three/lazy";
 
-type Phase = "off" | "reach" | "pull" | "on";
-const poses: Record<Phase, Pose> = { off: "idle", reach: "reach", pull: "pull", on: "wrench" };
 
 export function Hero({ motion }: { motion: boolean }) {
   const [phase, setPhase] = useState<Phase>("off");
-  const ref = useInView<HTMLElement>();
   const timers = useRef<number[]>([]);
   const lit = phase === "on";
 
@@ -26,8 +22,8 @@ export function Hero({ motion }: { motion: boolean }) {
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   return (
-    <section id="top" ref={ref} className={`hero ${lit ? "is-on" : ""}`}>
-      <Workshop pose={poses[phase]} lit={lit} leverDown={phase === "pull" || lit} />
+    <section id="top" className={`hero ${lit ? "is-on" : ""}`}>
+      <div className="hero-stage"><HeroScene phase={phase} motion={motion} /></div>
       <div className="hero-text">
         <h1>Priyanshu Aryan</h1>
         <p className="lead">I build AI features and the backend that runs them: agents, MCP connectors, voice, and the APIs underneath.</p>

@@ -1,13 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { Engineer } from "../art/Engineer";
 import { links } from "../data";
-import { useInView } from "../lib/useInView";
+import { HelloScene } from "../three/lazy";
 
 export const mailto = (name: string, message: string) =>
   `mailto:${links.email}?subject=${encodeURIComponent(`Message from ${name}`)}&body=${encodeURIComponent(message)}`;
 
-export function Contact() {
-  const ref = useInView<HTMLElement>();
+export function Contact({ motion }: { motion: boolean }) {
   const [note, setNote] = useState("");
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -20,8 +18,8 @@ export function Contact() {
     catch { setNote(`Couldn't copy. The address is ${links.email}`); }
   };
   return (
-    <section id="contact" ref={ref} className="band plum contact">
-      <Engineer pose="wave" />
+    <section id="contact" className="band contact">
+      <div className="hello"><HelloScene motion={motion} /></div>
       <div>
         <h2>Come say hello</h2>
         <p>Hiring for AI backend, platform or full-stack work? Write to me.</p>

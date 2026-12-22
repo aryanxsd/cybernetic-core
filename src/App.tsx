@@ -20,7 +20,7 @@ export default function App() {
     <>
       <a className="skip" href="#labs">Skip to content</a>
       <header className="top">
-        <a className="brand" href="#top">Priyanshu</a>
+        <a className="brand" href="#top">Priyanshu Aryan</a>
         <nav aria-label="Sections">{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
         <div className="switches">
           <button type="button" aria-pressed={sound} onClick={() => setSoundOn(!sound)}>Sound {sound ? "on" : "off"}</button>
@@ -28,7 +28,7 @@ export default function App() {
         </div>
       </header>
       <main>
-        <Hero motion={motion} /><Labs motion={motion} /><Work /><Projects /><Skills /><Story motion={motion} /><Contact />
+        <Hero motion={motion} /><Labs motion={motion} /><Work motion={motion} /><Projects motion={motion} /><Skills motion={motion} /><Story motion={motion} /><Contact motion={motion} />
       </main>
       <footer>
         <span>Priyanshu Aryan, Bengaluru</span>
