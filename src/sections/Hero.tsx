@@ -4,6 +4,7 @@ import type { Making } from "../three/Machine3D";
 import { links, runs } from "../data";
 import { clunk } from "../lib/sfx";
 import { HeroScene } from "../three/lazy";
+import { Result } from "./Result";
 import { Wardrobe } from "./Wardrobe";
 
 const moves: { name: string; move: NonNullable<Move> }[] = [
@@ -85,7 +86,7 @@ export function Hero({ motion }: { motion: boolean }) {
         </div>
         <div aria-live="polite">
           <h2>What comes out</h2>
-          {step === 4 && making ? <><p>{making.run.result}</p><a href={making.run.href}>{making.run.link}</a></> : <p>{making ? "Working on it…" : "Something I built for that problem."}</p>}
+          {step === 4 && making ? <Result key={making.id} run={making.run} /> : <p>{making ? "Working on it…" : "Pick a problem to see a demo result."}</p>}
         </div>
       </div>
     </section>

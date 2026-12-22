@@ -15,6 +15,7 @@ it("turns a problem into the project that solved it", () => {
   expect(container.querySelector("#top")).toHaveClass("is-on");
   expect(desk.getByText("Working on it…")).toBeInTheDocument();
   act(() => { vi.advanceTimersByTime(6500); });
+  expect(desk.getByRole("heading", { name: "Order taken, bill ₹154" })).toBeInTheDocument();
   expect(desk.getByRole("link", { name: "See Mohalla Agent" })).toHaveAttribute("href", "#mohalla-agent");
   fireEvent.click(screen.getByRole("button", { name: "Stop the machine" }));
   expect(container.querySelector("#top")).not.toHaveClass("is-on");
@@ -94,4 +95,18 @@ it("opens the quick menu with Ctrl+K and searches", () => {
   fireEvent.keyDown(window, { key: "k", ctrlKey: true });
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "oracle" } });
   expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["Open ORACLE X", "ORACLE X code"]);
+});
+
+it.each([
+  ["AI agents disagree on a risk case", "More evidence against the risk than for it", "See ORACLE X"],
+  ["Did I pronounce that right?", "94%: 33 of 35 sounds were right", "See SanskritAI"],
+  ["Our tools don't talk to each other", "Two deploys today, both healthy", "Try the MCP demo"],
+])("shows a demo result for: %s", (problem, heading, link) => {
+  vi.useFakeTimers();
+  const { container } = render(<App />);
+  const desk = within(container.querySelector<HTMLElement>(".desk")!);
+  fireEvent.click(desk.getByRole("button", { name: problem }));
+  act(() => { vi.advanceTimersByTime(8000); });
+  expect(desk.getByRole("heading", { name: heading })).toBeInTheDocument();
+  expect(desk.getByRole("link", { name: link })).toBeInTheDocument();
 });

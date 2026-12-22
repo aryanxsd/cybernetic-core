@@ -18,6 +18,7 @@ npm run build
 | Jobs, projects, skills, links | `src/data.ts` |
 | The character's skin, hair and clothes | `LOOK` in `src/three/Engineer3D.tsx` |
 | Problems the machine can take | `runs` in `src/data.ts` |
+| Demo results the machine shows, and their sources | `src/lib/results.ts` |
 | Skills the job matcher looks for | `src/lib/match.ts` |
 | Colours | the first lines of `src/index.css`, and `palette` in `src/three/materials.ts` |
 | Résumé | replace `public/resume.pdf` |
